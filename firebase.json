@@ -1,0 +1,25 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "evently-app-db18a",
+          "appId": "1:542790364937:android:3ad3998b3326fafbe1add8",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "evently-app-db18a",
+          "configurations": {
+            "android": "1:542790364937:android:3ad3998b3326fafbe1add8",
+            "ios": "1:542790364937:ios:ddacaae2d0276d50e1add8",
+            "macos": "1:542790364937:ios:ddacaae2d0276d50e1add8",
+            "web": "1:542790364937:web:45650d778ee1d98de1add8",
+            "windows": "1:542790364937:web:4739ea2a96c26262e1add8"
+          }
+        }
+      }
+    }
+  }
+}
