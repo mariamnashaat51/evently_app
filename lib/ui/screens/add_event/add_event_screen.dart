@@ -1,4 +1,3 @@
-import 'package:evently/core/app_colors.dart';
 import 'package:evently/core/app_styles.dart';
 import 'package:evently/core/app_utils.dart';
 import 'package:evently/firebase_utils.dart';
@@ -10,6 +9,7 @@ import 'package:evently/providers/app_theme_provider.dart';
 import 'package:evently/ui/common/widget/custom_elevated_button.dart';
 import 'package:evently/ui/common/widget/custom_text_field.dart';
 import 'package:evently/ui/common/widget/dialog_utils.dart';
+import 'package:evently/ui/common/widget/leading_container.dart';
 import 'package:evently/ui/screens/add_event/widgets/custom_date_time_widget.dart';
 import 'package:evently/ui/screens/home/tabs/widgets/category_item.dart';
 import 'package:flutter/material.dart';
@@ -49,32 +49,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: Container(
-          margin: EdgeInsetsDirectional.only(
-            start: width * 0.04,
-            top: height * 0.01,
-            bottom: height * 0.01,
-          ),
-          child: IconButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            style: IconButton.styleFrom(
-              backgroundColor: Theme.of(context).highlightColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              side: BorderSide(color: Theme.of(context).dividerColor, width: 2),
-            ),
-            icon: Icon(
-              Icons.arrow_back_ios_outlined,
-              size: 24,
-              color: themeProvider.isDark
-                  ? AppColors.whiteColor
-                  : AppColors.mainLightColor,
-            ),
-          ),
-        ),
+        leading: LeadingContainer(),
         title: Text(
           local!.add_event,
           style: Theme.of(context).textTheme.titleSmall,
@@ -203,9 +178,8 @@ class _AddEventScreenState extends State<AddEventScreen> {
         categoryId: categoriesList[selectedIndex].id,
         title: title,
         description: description,
-        eventImage: categoriesList[selectedIndex].getCategoryImage(
-          themeProvider.isDark,
-        ),
+        eventImage: categoriesList[selectedIndex].getCategoryImage(false),
+        darkEventImage: categoriesList[selectedIndex].getCategoryImage(true),
         eventCategory: categoriesList[selectedIndex].getCategoryName(
           languageProvider.appLanguage,
         ),
@@ -228,6 +202,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
           context: context,
           message: 'Event added',
           posActionName: 'OK',
+          onPosAction: () => Navigator.of(context).pop(),
         );
       } catch (e) {
         DialogUtils.showMessage(context: context, message: e.toString());
@@ -236,6 +211,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
           message: e.toString(),
           title: 'Error',
           posActionName: 'OK',
+          onPosAction: () => Navigator.of(context).pop(),
         );
       }
     }

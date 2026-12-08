@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:evently/core/app_routes.dart';
 import 'package:evently/core/app_utils.dart';
 import 'package:evently/firebase_utils.dart';
 import 'package:evently/model/events.dart';
@@ -38,7 +39,16 @@ class ListViewSection extends StatelessWidget {
             }
             return ListView.separated(
               itemBuilder: (context, index) {
-                return EventItem(event: eventsList[index]);
+                return GestureDetector(
+                  onTap: () {
+                    // TODO: Navigator Event details screen
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.eventDetailsRouteName,
+                      arguments: eventsList[index],
+                    );
+                  },
+                  child: EventItem(event: eventsList[index]),
+                );
               },
               separatorBuilder: (context, index) =>
                   SizedBox(height: height * 0.01),

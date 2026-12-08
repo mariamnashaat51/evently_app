@@ -52,10 +52,12 @@ class WelcomeBackSection extends StatelessWidget {
           ),
         ),
         InkWell(
-          onTap: () {
-            languageProvider.changeLanguage(
-              languageProvider.appLanguage == 'en' ? 'ar' : 'en',
-            );
+          onTap: () async {
+            final newLanguage = languageProvider.appLanguage == 'en'
+                ? 'ar'
+                : 'en';
+
+            await languageProvider.changeLanguage(newLanguage);
           },
           child: Container(
             padding: EdgeInsets.symmetric(

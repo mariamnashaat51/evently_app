@@ -5,6 +5,7 @@ import 'package:evently/core/app_styles.dart';
 import 'package:evently/core/app_utils.dart';
 import 'package:evently/firebase_utils.dart';
 import 'package:evently/l10n/app_localizations.dart';
+import 'package:evently/model/my_user.dart';
 import 'package:evently/providers/app_theme_provider.dart';
 import 'package:evently/providers/user_provider.dart';
 import 'package:evently/ui/common/widget/custom_elevated_button.dart';
@@ -12,6 +13,7 @@ import 'package:evently/ui/common/widget/custom_text_field.dart';
 import 'package:evently/ui/common/widget/dialog_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -23,8 +25,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   var formKey = GlobalKey<FormState>();
-  var emailController = TextEditingController(text: 'nmariam194@gmail.com');
-  var passwordController = TextEditingController(text: '123456');
+  var emailController = TextEditingController();
+  var passwordController = TextEditingController();
   bool showPassword = true;
 
   @override
@@ -167,8 +169,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: () {
                           //todo: navigate to register screen
                           //todo: pushReplacementNamed
-                          Navigator.of(context)
-                              .pushNamed(AppRoutes.registerRouteName);
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.registerRouteName);
                         },
                         child: Text(
                           AppLocalizations.of(context)!.sign_up,
@@ -209,6 +212,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   CustomElevatedButton(
                     onPressed: () {
                       // TODO: login with Google
+                      signInWithGoogle();
                     },
                     radius: 16,
                     backgroundColor: Theme.of(context).highlightColor,
@@ -306,6 +310,51 @@ class _LoginScreenState extends State<LoginScreen> {
           posActionName: 'OK',
         );
       }
+    }
+  }
+
+  Future<void> signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(
+        credential,
+      );
+
+      final firebaseUser = userCredential.user;
+
+      if (firebaseUser == null || !mounted) return;
+
+      final user = MyUser(
+        id: firebaseUser.uid,
+        name: firebaseUser.displayName ?? 'User',
+        email: firebaseUser.email ?? '',
+      );
+
+      final userProvider = Provider.of<UserProvider>(context, listen: false);
+
+      userProvider.updateUser(user);
+
+      Navigator.of(context)
+          .pushNamedAndRemoveUntil(AppRoutes.homeRouteName, (route) => false);
+    } catch (e) {
+      debugPrint('Google Sign In Error: $e');
+
+      if (!mounted) return;
+
+      DialogUtils.showMessage(
+        context: context,
+        message: e.toString(),
+        title: 'Login Error',
+        posActionName: 'OK',
+      );
     }
   }
 }

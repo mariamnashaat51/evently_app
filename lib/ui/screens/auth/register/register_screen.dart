@@ -24,10 +24,10 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   var formKey = GlobalKey<FormState>();
-  var nameController = TextEditingController(text: 'Mariam');
-  var emailController = TextEditingController(text: 'nmariam194@gmail.com');
-  var passwordController = TextEditingController(text: '123456');
-  var confirmPasswordController = TextEditingController(text: '123456');
+  var nameController = TextEditingController();
+  var emailController = TextEditingController();
+  var passwordController = TextEditingController();
+  var confirmPasswordController = TextEditingController();
   bool showPassword = true;
   bool showConfirmPassword = true;
 

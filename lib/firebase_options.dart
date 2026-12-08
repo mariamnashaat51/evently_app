@@ -57,22 +57,24 @@ class DefaultFirebaseOptions {
     projectId: 'evently-app-db18a',
     storageBucket: 'evently-app-db18a.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCdhHAfYzkL2i1A1v2LnXmnAr82lJtBEH4',
     appId: '1:542790364937:ios:ddacaae2d0276d50e1add8',
     messagingSenderId: '542790364937',
     projectId: 'evently-app-db18a',
     storageBucket: 'evently-app-db18a.firebasestorage.app',
+    androidClientId: '542790364937-ufuetjhlk9sqcen2cv6sdsjfb6k0ds9s.apps.googleusercontent.com',
+    iosClientId: '542790364937-4jbcvb4em97u82pnaj79dluclt1hafsm.apps.googleusercontent.com',
     iosBundleId: 'com.example.evently',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyCdhHAfYzkL2i1A1v2LnXmnAr82lJtBEH4',
     appId: '1:542790364937:ios:ddacaae2d0276d50e1add8',
     messagingSenderId: '542790364937',
     projectId: 'evently-app-db18a',
     storageBucket: 'evently-app-db18a.firebasestorage.app',
+    androidClientId: '542790364937-ufuetjhlk9sqcen2cv6sdsjfb6k0ds9s.apps.googleusercontent.com',
+    iosClientId: '542790364937-4jbcvb4em97u82pnaj79dluclt1hafsm.apps.googleusercontent.com',
     iosBundleId: 'com.example.evently',
   );
 

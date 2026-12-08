@@ -8,9 +8,11 @@ import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/providers/app_language_provider.dart';
 import 'package:evently/providers/app_theme_provider.dart';
 import 'package:evently/ui/common/widget/custom_elevated_button.dart';
+import 'package:flutter/foundation.dart';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LetStartScreen extends StatelessWidget {
   const LetStartScreen({super.key});
@@ -78,8 +80,8 @@ class LetStartScreen extends StatelessWidget {
                       AnimatedToggleSwitch<String>.rolling(
                         current: languageProvider.appLanguage,
                         values: const ['en', 'ar'],
-                        onChanged: (value) {
-                          languageProvider.changeLanguage(value);
+                        onChanged: (value) async {
+                          await languageProvider.changeLanguage(value);
                         },
                         iconBuilder: (value, foreground) {
                           return Text(
@@ -148,6 +150,7 @@ class LetStartScreen extends StatelessWidget {
                   // 7. Let's Start Button
                   CustomElevatedButton(
                     onPressed: () {
+                      saveOnBoardingState();
                       Navigator.of(context)
                           .pushReplacementNamed(AppRoutes.onBoardingRouteName);
                     },
@@ -165,5 +168,10 @@ class LetStartScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  static Future<void> saveOnBoardingState() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool('onBoarding', false);
   }
 }

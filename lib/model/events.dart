@@ -11,6 +11,7 @@ class Events {
   String title;
   String description;
   String eventImage;
+  String darkEventImage;
   String eventCategory;
   DateTime eventDate;
   String eventTime;
@@ -23,6 +24,7 @@ class Events {
     required this.title,
     required this.description,
     required this.eventImage,
+    required this.darkEventImage,
     required this.eventCategory,
     required this.eventDate,
     required this.eventTime,
@@ -37,6 +39,7 @@ class Events {
         title: json['title'],
         description: json['description'],
         eventImage: json['eventImage'],
+        darkEventImage: json['darkEventImage'],
         eventCategory: json['eventCategory'],
         eventDate: (json['eventDate'] as Timestamp).toDate(),
         eventTime: json['eventTime'],
@@ -55,6 +58,7 @@ class Events {
       'title': title,
       'description': description,
       'eventImage': eventImage,
+      'darkEventImage': darkEventImage,
       'eventCategory': eventCategory,
       'eventDate': eventDate,
       'eventTime': eventTime,

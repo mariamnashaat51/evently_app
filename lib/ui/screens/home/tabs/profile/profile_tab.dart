@@ -6,7 +6,9 @@ import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/providers/app_theme_provider.dart';
 import 'package:evently/providers/user_provider.dart';
 import 'package:evently/ui/screens/home/tabs/profile/language/language_bottom_sheet.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:provider/provider.dart';
 
 import 'widget/reusable_widget.dart';
@@ -70,9 +72,12 @@ class _ProfileTabState extends State<ProfileTab> {
           ReusableWidget(
             data: AppLocalizations.of(context)!.logout,
             icon: IconButton(
-              onPressed: () {
+              onPressed: () async {
                 // TODO: logout
-                // FirebaseAuth.instance.signOut();
+                GoogleSignIn googleSignIn = GoogleSignIn.instance;
+                googleSignIn.disconnect();
+
+                await FirebaseAuth.instance.signOut();
                 Navigator.of(context).pushNamedAndRemoveUntil(
                   AppRoutes.loginRouteName,
                   (route) => false,

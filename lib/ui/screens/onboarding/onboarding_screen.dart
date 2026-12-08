@@ -5,6 +5,7 @@ import 'package:evently/core/app_styles.dart';
 import 'package:evently/core/app_utils.dart';
 import 'package:evently/providers/app_theme_provider.dart';
 import 'package:evently/ui/common/widget/custom_elevated_button.dart';
+import 'package:evently/ui/screens/onboarding/let_start_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:provider/provider.dart';
@@ -171,6 +172,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               if (currentIndex < 2) {
                 introKey.currentState?.next();
               } else {
+                LetStartScreen.saveOnBoardingState();
                 Navigator.pushReplacementNamed(
                   context,
                   AppRoutes.loginRouteName,
@@ -232,4 +234,5 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
+
 }

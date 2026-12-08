@@ -3,7 +3,6 @@ import 'package:evently/firebase_utils.dart';
 import 'package:evently/model/events.dart';
 import 'package:evently/providers/app_theme_provider.dart';
 import 'package:evently/providers/user_provider.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -30,10 +29,7 @@ class EventItem extends StatelessWidget {
         border: Border.all(color: Theme.of(context).dividerColor, width: 2),
         image: DecorationImage(
           image: AssetImage(
-            event.eventImage,
-            // themeProvider.isDark
-            //     ? AppAssets.darkBirthDay
-            //     : AppAssets.lightBirthDay,
+            themeProvider.isDark ? event.darkEventImage : event.eventImage,
           ),
           fit: BoxFit.cover,
         ),
@@ -61,7 +57,7 @@ class EventItem extends StatelessWidget {
               ),
             ),
             child: Text(
-              DateFormat("MMM dd, yyyy").format(event.eventDate),
+              DateFormat('dd MMM').format(event.eventDate),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
