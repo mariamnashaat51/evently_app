@@ -239,80 +239,84 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void login() async {
-    if (formKey.currentState?.validate() == true) {
-      // TODO: login
-      try {
-        // TODO: show loading
-        DialogUtils.showLoading(context: context, loadingMessage: 'Loading...');
-        // TODO: sign in firebase Auth
-        final credential = await FirebaseAuth.instance
-            .signInWithEmailAndPassword(
-              email: emailController.text,
-              password: passwordController.text,
-            );
-        // TODO: read user from firestore
-        var user = await FirebaseUtils.getUserFromFireStore(
-          credential.user?.uid ?? '',
-        );
-        if (user == null) {
-          return;
-        }
-        // TODO: save user in provider
-        UserProvider userProvider = Provider.of<UserProvider>(
-          context,
-          listen: false,
-        );
-        userProvider.updateUser(user);
-        // TODO: hide loading
-        DialogUtils.hideLoading(context: context);
-        // TODO: show message
-        DialogUtils.showMessage(
-          context: context,
-          message: 'Login Successfully.',
-          title: 'Success',
-          posActionName: 'OK',
-          onPosAction: () {
-            Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
-          },
-        );
-        print('id: ${credential.user?.uid}');
-      } on FirebaseAuthException catch (e) {
-        if (e.code == 'invalid-credential') {
-          // TODO: hide loading
-          DialogUtils.hideLoading(context: context);
-          // TODO: show message
-          DialogUtils.showMessage(
-            context: context,
-            message: 'The email or password is incorrect.',
-            title: 'Error',
-            posActionName: 'OK',
-          );
-        } else if (e.code == 'network-request-failed') {
-          // TODO: hide loading
-          DialogUtils.hideLoading(context: context);
-          // TODO: show message
-          DialogUtils.showMessage(
-            context: context,
-            message: 'No Internet connection.',
-            title: 'Error',
-            posActionName: 'OK',
-          );
-        }
-      } catch (e) {
-        // TODO: hide loading
-        DialogUtils.hideLoading(context: context);
-        // TODO: show message
-        DialogUtils.showMessage(
-          context: context,
-          message: e.toString(),
-          title: 'Error',
-          posActionName: 'OK',
-        );
+  Future<void> login() async {
+    if (formKey.currentState?.validate() != true) return;
+
+    try {
+      DialogUtils.showLoading(context: context, loadingMessage: 'Loading...');
+
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: emailController.text.trim(),
+        password: passwordController.text,
+      );
+
+      final firebaseUser = credential.user;
+
+      if (firebaseUser == null) {
+        throw Exception('User not found.');
       }
+
+      var user = await FirebaseUtils.getUserFromFireStore(firebaseUser.uid);
+
+      if (user == null) {
+        user = MyUser(
+          id: firebaseUser.uid,
+          name: firebaseUser.displayName ?? 'User',
+          email: firebaseUser.email ?? emailController.text.trim(),
+        );
+
+        await FirebaseUtils.addUserInFireStore(user);
+      }
+
+      final userProvider = Provider.of<UserProvider>(context, listen: false);
+
+      userProvider.updateUser(user);
+
+      DialogUtils.hideLoading(context: context);
+
+      DialogUtils.showMessage(
+        context: context,
+        message: 'Login Successfully.',
+        title: 'Success',
+        posActionName: 'OK',
+        onPosAction: () {
+          Navigator.of(
+            context,
+          ).pushNamedAndRemoveUntil(AppRoutes.homeRouteName, (route) => false);
+        },
+      );
+
+      debugPrint('Login successful: ${firebaseUser.uid}');
+    } on FirebaseAuthException catch (e) {
+      DialogUtils.hideLoading(context: context);
+
+      String message = 'Something went wrong.';
+
+      if (e.code == 'invalid-credential' ||
+          e.code == 'wrong-password' ||
+          e.code == 'user-not-found') {
+        message = 'The email or password is incorrect.';
+      } else if (e.code == 'network-request-failed') {
+        message = 'No Internet connection.';
+      }
+
+      DialogUtils.showMessage(
+        context: context,
+        message: message,
+        title: 'Error',
+        posActionName: 'OK',
+      );
+    } catch (e) {
+      DialogUtils.hideLoading(context: context);
+
+      DialogUtils.showMessage(
+        context: context,
+        message: e.toString(),
+        title: 'Error',
+        posActionName: 'OK',
+      );
     }
   }
-
 
   Future<void> signInWithGoogle() async {
     try {
@@ -363,7 +367,6 @@ class _LoginScreenState extends State<LoginScreen> {
       // 8. Navigate to Home
       Navigator.of(context)
           .pushNamedAndRemoveUntil(AppRoutes.homeRouteName, (route) => false);
-
     } catch (e) {
       debugPrint('Google Sign In Error: $e');
 

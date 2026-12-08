@@ -44,31 +44,6 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                     language: AppLocalizations.of(context)!.english,
                   ),
           ),
-          /* GestureDetector(
-            onTap: () {
-              languageProvider.changeLanguage('en');
-            },
-            child: languageProvider.appLanguage == 'en'
-                ? _builtSelectedLanguageItem(
-                    language: AppLocalizations.of(context)!.english,
-                  )
-                : _builtUnSelectedLanguageItem(
-                    language: AppLocalizations.of(context)!.english,
-                  ),
-          ),*/
-
-          // GestureDetector(
-          //   onTap: () {
-          //     languageProvider.changeLanguage('ar');
-          //   },
-          //   child: languageProvider.appLanguage == 'ar'
-          //       ? _builtSelectedLanguageItem(
-          //           language: AppLocalizations.of(context)!.arabic,
-          //         )
-          //       : _builtUnSelectedLanguageItem(
-          //           language: AppLocalizations.of(context)!.arabic,
-          //         ),
-          // ),
           GestureDetector(
             onTap: () async {
               await languageProvider.changeLanguage('ar');
