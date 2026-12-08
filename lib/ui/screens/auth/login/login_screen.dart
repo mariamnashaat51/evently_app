@@ -313,17 +313,22 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+
   Future<void> signInWithGoogle() async {
     try {
+      // 1. Google Sign In
       final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
 
+      // 2. Get Google Authentication
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
+      // 3. Create Firebase Credential
       final credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
       );
 
+      // 4. Sign in with Firebase
       final userCredential = await FirebaseAuth.instance.signInWithCredential(
         credential,
       );
@@ -332,18 +337,33 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (firebaseUser == null || !mounted) return;
 
-      final user = MyUser(
-        id: firebaseUser.uid,
-        name: firebaseUser.displayName ?? 'User',
-        email: firebaseUser.email ?? '',
+      // 5. Check if user exists in Firestore
+      MyUser? myUser = await FirebaseUtils.getUserFromFireStore(
+        firebaseUser.uid,
       );
 
+      // 6. If user doesn't exist, create a new document
+      if (myUser == null) {
+        myUser = MyUser(
+          id: firebaseUser.uid,
+          name: firebaseUser.displayName ?? 'User',
+          email: firebaseUser.email ?? '',
+        );
+
+        await FirebaseUtils.addUserInFireStore(myUser);
+      }
+
+      if (!mounted) return;
+
+      // 7. Update UserProvider
       final userProvider = Provider.of<UserProvider>(context, listen: false);
 
-      userProvider.updateUser(user);
+      userProvider.updateUser(myUser);
 
+      // 8. Navigate to Home
       Navigator.of(context)
           .pushNamedAndRemoveUntil(AppRoutes.homeRouteName, (route) => false);
+
     } catch (e) {
       debugPrint('Google Sign In Error: $e');
 
